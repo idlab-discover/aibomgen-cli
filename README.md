@@ -321,7 +321,7 @@ Any flag not passed on the CLI falls back to the config file value. CLI flags al
 | [Testing](docs/testing.md) | Unit tests, fuzzing, CI checks and quality gates |
 | [Releasing](docs/releasing.md) | How releases are cut, and how to verify one |
 | [API reference](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli) | The `pkg/aibomgen/*` Go packages, with examples |
-| [CHANGELOG](CHANGELOG.md) | Changes per release |
+| [Releases](https://github.com/idlab-discover/aibomgen-cli/releases) | Changes per release ([CHANGELOG](CHANGELOG.md) up to v0.3.1) |
 | [CONTRIBUTING](.github/CONTRIBUTING.md) | Development setup and pull request checklist |
 | [SECURITY](.github/SECURITY.md) | Supported versions and how to report a vulnerability |
 | [MAINTAINERS](MAINTAINERS.md) | Who maintains the project |

@@ -106,7 +106,7 @@ flowchart LR
     gr --> sign[cosign keyless signature of checksums.txt]
     sign --> prov[SLSA build provenance]
   end
-  rel --> gh["GitHub release<br/>notes from CHANGELOG.md"]
+  rel --> gh["GitHub release<br/>generated notes"]
 ```
 
 See [releasing.md](releasing.md) for how to cut and verify a release, and [testing.md](testing.md) for what each check does.

@@ -41,7 +41,10 @@ signs:
     signature: "${artifact}.sigstore.json"
     args: ["sign-blob", "--bundle=${signature}", "${artifact}", "--yes"]
 
-# Release notes come from CHANGELOG.md (see release.yml), not from commits.
+# Release notes are GitHub's generated notes: the pull requests merged since the previous release.
+changelog:
+  use: github-native
+
 # Tags such as v1.2.3-rc.1 are published as pre-releases.
 release:
   prerelease: auto
