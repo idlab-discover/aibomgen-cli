@@ -79,14 +79,20 @@ func ValidateJSONSchema(data []byte) (violations []string, skipped string) {
 }
 
 // schemas caches compiled schemas by spec version. Compiling takes ~17 ms and
-// 11 MB per call, which made validating many BOMs (and fuzzing) crawl.
-var schemas sync.Map
+// 11 MB per call, which made validating many BOMs (and fuzzing) crawl. The lock
+// is held while compiling, so concurrent callers never compile the same version twice.
+var (
+	schemasMu sync.Mutex
+	schemas   = map[string]*jsonschema.Schema{}
+)
 
 // compiledSchema returns the compiled CycloneDX JSON schema for spec version v.
 // A compiled schema is immutable and safe for concurrent use.
 func compiledSchema(v string) (*jsonschema.Schema, error) {
-	if sch, ok := schemas.Load(v); ok {
-		return sch.(*jsonschema.Schema), nil
+	schemasMu.Lock()
+	defer schemasMu.Unlock()
+	if sch, ok := schemas[v]; ok {
+		return sch, nil
 	}
 	c := jsonschema.NewCompiler()
 	c.AssertFormat()
@@ -95,7 +101,7 @@ func compiledSchema(v string) (*jsonschema.Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	schemas.Store(v, sch)
+	schemas[v] = sch
 	return sch, nil
 }
 

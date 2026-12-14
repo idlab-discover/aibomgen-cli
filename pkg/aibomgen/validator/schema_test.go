@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	cdx "github.com/CycloneDX/cyclonedx-go"
+	"github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 func encodeBOM(t *testing.T, bom *cdx.BOM, format cdx.BOMFileFormat, sv cdx.SpecVersion) []byte {
@@ -89,4 +90,28 @@ func TestValidateData(t *testing.T) {
 			t.Fatal("want invalid")
 		}
 	})
+}
+
+// Concurrent callers on a cold cache share one compiled schema.
+func TestCompiledSchemaConcurrent(t *testing.T) {
+	schemasMu.Lock()
+	delete(schemas, "1.6")
+	schemasMu.Unlock()
+
+	got := make(chan *jsonschema.Schema, 8)
+	for range 8 {
+		go func() {
+			sch, err := compiledSchema("1.6")
+			if err != nil {
+				t.Error(err)
+			}
+			got <- sch
+		}()
+	}
+	first := <-got
+	for range 7 {
+		if sch := <-got; sch != first {
+			t.Fatal("schema compiled more than once")
+		}
+	}
 }
