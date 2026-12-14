@@ -6,6 +6,8 @@ The release workflow publishes the section of a version as its GitHub release no
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-14
+
 ### Security
 
 - Build with Go 1.27.5. v0.3.0 was built with Go 1.27.1, whose standard library has reachable vulnerabilities in `net/http` and `encoding/json`: GO-2026-6859, GO-2026-7038, GO-2026-7049, GO-2026-7051 and GO-2026-7052. Upgrade if you use the v0.3.0 binaries.
@@ -81,7 +83,8 @@ The release workflow publishes the section of a version as its GitHub release no
 
 - The tool version in generated BOMs is read from the module build info.
 
-[Unreleased]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/idlab-discover/aibomgen-cli/compare/v0.1.4...v0.2.0
