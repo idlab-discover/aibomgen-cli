@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"sync"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 	"golang.org/x/text/language"
@@ -59,11 +60,7 @@ func ValidateJSONSchema(data []byte) (violations []string, skipped string) {
 		return []string{fmt.Sprintf("schema: unsupported or missing specVersion %q", head.SpecVersion)}, ""
 	}
 
-	c := jsonschema.NewCompiler()
-	c.AssertFormat()
-	c.UseLoader(embeddedLoader{})
-	// ponytail: compiled per call (~tens of ms); cache per version if validate ever processes many files.
-	sch, err := c.Compile(schemaBaseURL + "bom-" + head.SpecVersion + ".schema.json")
+	sch, err := compiledSchema(head.SpecVersion)
 	if err != nil {
 		return []string{fmt.Sprintf("schema: cannot compile CycloneDX %s schema: %v", head.SpecVersion, err)}, ""
 	}
@@ -79,6 +76,27 @@ func ValidateJSONSchema(data []byte) (violations []string, skipped string) {
 	}
 	collectLeaves(verr, &violations)
 	return violations, ""
+}
+
+// schemas caches compiled schemas by spec version. Compiling takes ~17 ms and
+// 11 MB per call, which made validating many BOMs (and fuzzing) crawl.
+var schemas sync.Map
+
+// compiledSchema returns the compiled CycloneDX JSON schema for spec version v.
+// A compiled schema is immutable and safe for concurrent use.
+func compiledSchema(v string) (*jsonschema.Schema, error) {
+	if sch, ok := schemas.Load(v); ok {
+		return sch.(*jsonschema.Schema), nil
+	}
+	c := jsonschema.NewCompiler()
+	c.AssertFormat()
+	c.UseLoader(embeddedLoader{})
+	sch, err := c.Compile(schemaBaseURL + "bom-" + v + ".schema.json")
+	if err != nil {
+		return nil, err
+	}
+	schemas.Store(v, sch)
+	return sch, nil
 }
 
 // collectLeaves flattens a validation error tree into "schema: /path: message" lines.

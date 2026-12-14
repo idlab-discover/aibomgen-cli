@@ -47,6 +47,18 @@ The active linter configuration is in [`.golangci.yml`](../.golangci.yml) at the
 
 If your change affects docs, examples, or command output, update the relevant files in the same pull request.
 
+## Fuzzing
+
+Everything that reads a user-supplied BOM has a native Go fuzz test: `FuzzReadBOM` (`bomio`), `FuzzValidateData` (`validator`), `FuzzCheck` (`completeness`), `FuzzMerge` (`merger`), plus `FuzzParseModelRef` (`generator`). CI runs only their seed corpus, as part of `go test ./...`. If you change one of these packages, fuzz it locally for a few minutes:
+
+```bash
+go test -run '^$' -fuzz '^FuzzValidateData$' -fuzztime 5m -fuzzminimizetime 100x ./pkg/aibomgen/validator
+```
+
+`-fuzzminimizetime 100x` matters. The seeds are full AIBOMs of 10–20 KB, and by default Go spends up to 60 s shrinking every new interesting input. During that time it reports `0/sec`, so the fuzzer looks stalled although it isn't.
+
+If the fuzzer finds a failure, it writes the input to `testdata/fuzz/<FuzzName>/`. Fix the bug and commit that file: from then on `go test` runs it as a regression test.
+
 ## Commit Messages
 
 Clear, descriptive commit messages are preferred. Conventional commits are welcome but not required.
