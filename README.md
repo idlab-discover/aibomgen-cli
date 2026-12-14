@@ -5,9 +5,9 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/idlab-discover/aibomgen-cli/badge)](https://scorecard.dev/viewer/?uri=github.com/idlab-discover/aibomgen-cli)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15303/badge)](https://www.bestpractices.dev/projects/15303)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/15303/baseline)](https://www.bestpractices.dev/projects/15303/baseline-1)
-[![Go version](https://img.shields.io/badge/go-1.27+-00ADD8?logo=go)](go.mod)
-[![Go Reference](https://img.shields.io/badge/pkg.go.dev-reference-007d9c?logo=go&logoColor=white)](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
-[![Go Report Card](https://img.shields.io/badge/go%20report-A%2B-brightgreen?logo=go&logoColor=white)](https://goreportcard.com/report/github.com/idlab-discover/aibomgen-cli)
+[![SLSA 2](https://slsa.dev/images/gh-badge-level2.svg)](docs/releasing.md#verifying-a-release)
+[![Go version](https://img.shields.io/github/go-mod/go-version/idlab-discover/aibomgen-cli?logo=go)](go.mod)
+[![Go Reference](https://pkg.go.dev/badge/github.com/idlab-discover/aibomgen-cli.svg)](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
 [![GitHub release](https://img.shields.io/github/v/release/idlab-discover/aibomgen-cli)](https://github.com/idlab-discover/aibomgen-cli/releases)
 [![License](https://img.shields.io/github/license/idlab-discover/aibomgen-cli)](LICENSE)
 
