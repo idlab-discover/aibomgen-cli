@@ -3,6 +3,8 @@
 
 [![Build + Unit Tests](https://img.shields.io/github/actions/workflow/status/idlab-discover/aibomgen-cli/build.yml?label=Build+%2B+Unit+Tests)](https://github.com/idlab-discover/aibomgen-cli/actions/workflows/build.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/idlab-discover/aibomgen-cli/badge)](https://scorecard.dev/viewer/?uri=github.com/idlab-discover/aibomgen-cli)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15303/badge)](https://www.bestpractices.dev/projects/15303)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/15303/baseline)](https://www.bestpractices.dev/projects/15303/baseline-1)
 [![Go version](https://img.shields.io/badge/go-1.27+-00ADD8?logo=go)](go.mod)
 [![Go Reference](https://img.shields.io/badge/pkg.go.dev-reference-007d9c?logo=go&logoColor=white)](https://pkg.go.dev/github.com/idlab-discover/aibomgen-cli)
 [![Go Report Card](https://img.shields.io/badge/go%20report-A%2B-brightgreen?logo=go&logoColor=white)](https://goreportcard.com/report/github.com/idlab-discover/aibomgen-cli)
