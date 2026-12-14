@@ -28,7 +28,7 @@ The [README](../README.md#commands) documents every command and flag. [docs/mapp
 | N3 | **Secrets.** The Hugging Face token is read from `HF_TOKEN`, config or a flag, sent only as an `Authorization` header to the HF endpoint, and never logged or written into a BOM. | `internal/fetcher/client.go` |
 | N4 | **Standards.** Output is CycloneDX JSON or XML in the requested spec version (default 1.7) and passes the official schema for that version. | `validate` schema check; `bomio` tests per spec version |
 | N5 | **Reproducible output.** Scanning the same tree gives the same BOM, apart from serial number and timestamp. | Sorted scan output; scanner tests |
-| N6 | **Stable API.** `pkg/aibomgen/*` follows semantic versioning; `internal/` is not a public API. Before 1.0.0, breaking changes are possible in minor versions and are listed in [CHANGELOG.md](../CHANGELOG.md). | Go module rules |
+| N6 | **Stable API.** `pkg/aibomgen/*` follows semantic versioning; `internal/` is not a public API. Before 1.0.0, breaking changes are possible in minor versions and are listed in the [release notes](https://github.com/idlab-discover/aibomgen-cli/releases). | Go module rules |
 | N7 | **Platforms.** Release binaries for Linux, macOS and Windows on amd64 and arm64; `go install` with Go 1.27 or later. | [.goreleaser.yaml](../.goreleaser.yaml) |
 | N8 | **Scriptable.** Results on stdout, logs and prompts on stderr, `--json` output, meaningful exit codes, no prompts without a terminal. | [README](../README.md#global-flags) |
 | N9 | **Robust input.** Any file passed as a BOM is rejected with an error or reported as invalid, never a crash or hang. | Fuzz tests, see [testing.md](testing.md#fuzzing) |
