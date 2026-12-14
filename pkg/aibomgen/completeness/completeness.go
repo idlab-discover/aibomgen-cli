@@ -8,7 +8,7 @@ import (
 	"github.com/idlab-discover/aibomgen-cli/internal/metadata"
 )
 
-// Result holds the completeness score for the model component of a BOM and.
+// Result holds the completeness score for the model component of a BOM and
 // all linked dataset components.
 type Result struct {
 	ModelID string  `json:"modelId"` // Model identifier/name

@@ -35,7 +35,7 @@ type MergeResult struct {
 // MergeAIBOMsWithSBOM combines one or more AIBOMs with an SBOM into a single BOM.
 // The SBOM serves as the base, preserving its application metadata component.
 // AI/ML components from the AIBOMs are added to the components list.
-// This function handles:.
+// This function handles:
 // - Preserving SBOM metadata and application component.
 // - Adding AI/ML model and dataset components from AIBOMs.
 // - Merging dependencies.
@@ -305,7 +305,7 @@ func getToolKey(comp *cdx.Component) string {
 	return comp.Name + "@" + comp.Version
 }
 
-// legacyToolToComponent maps deprecated metadata.tools.tools entries to.
+// legacyToolToComponent maps deprecated metadata.tools.tools entries to
 // metadata.tools.components so merged output only uses one ToolsChoice shape.
 func legacyToolToComponent(tool *cdx.Tool) cdx.Component { //nolint:staticcheck // cdx.Tool is deprecated; used here intentionally for legacy-tool normalization
 	comp := cdx.Component{
