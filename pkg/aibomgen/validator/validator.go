@@ -12,7 +12,7 @@ import (
 	"github.com/idlab-discover/aibomgen-cli/pkg/aibomgen/vulnscan"
 )
 
-// ValidationResult is returned by [Validate] and summarises the outcome of.
+// ValidationResult is returned by [Validate] and summarises the outcome of
 // all checks performed on the BOM.
 type ValidationResult struct {
 	ModelID  string   `json:"modelId"`
@@ -29,7 +29,7 @@ type ValidationResult struct {
 	DatasetResults map[string]DatasetValidationResult `json:"datasets,omitempty"` // key is dataset name
 }
 
-// DatasetValidationResult holds validation results for a single dataset.
+// DatasetValidationResult holds validation results for a single dataset
 // component within the BOM.
 type DatasetValidationResult struct {
 	DatasetRef        string                `json:"datasetRef"`

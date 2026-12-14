@@ -16,9 +16,9 @@ import (
 	"sync"
 )
 
-// Discovery represents a Hugging Face model or dataset reference detected in a.
+// Discovery represents a Hugging Face model or dataset reference detected in a
 // project file. ID is the Hugging Face repository identifier (e.g.
-// "google-bert/bert-base-uncased"), Type is always "huggingface", and Method.
+// "google-bert/bert-base-uncased"), Type is always "huggingface", and Method
 // identifies the detection rule that matched (e.g. "from_pretrained").
 type Discovery struct {
 	ID       string `json:"id"`
@@ -27,7 +27,7 @@ type Discovery struct {
 	Path     string `json:"path"`
 	Evidence string `json:"evidence"`
 	Method   string `json:"method"`
-	// Revision is the requested model revision (branch, tag or commit), e.g. from.
+	// Revision is the requested model revision (branch, tag or commit), e.g. from
 	// from_pretrained(..., revision="v1.0"); empty means the default branch.
 	Revision string `json:"revision,omitempty"`
 	// Occurrences lists every place the reference was found, sorted by location and line.
@@ -179,12 +179,12 @@ var (
 )
 
 // Scan walks root and returns deduplicated discovered HF model references.
-// Files in common non-source directories (.git, node_modules, __pycache__,.
+// Files in common non-source directories (.git, node_modules, __pycache__,
 // virtual-env dirs, build outputs) are skipped automatically.
 // Files are processed concurrently using a goroutine worker pool.
-// Scan walks the directory tree rooted at root and returns every Hugging Face.
-// model and dataset reference it finds. The returned slice is deduplicated by.
-// (ID, Path). Hidden directories, virtual environments, and common build.
+// Scan walks the directory tree rooted at root and returns every Hugging Face
+// model and dataset reference it finds. The returned slice is deduplicated by
+// (ID, Path). Hidden directories, virtual environments, and common build
 // output directories are skipped automatically.
 func Scan(root string) ([]Discovery, error) {
 	// Collect file paths first (fast, serial walk).
@@ -398,7 +398,7 @@ func scanText(results []Discovery, lines []string, rules []detectionRule, multiL
 			continue
 		}
 
-		// Update paren depth for this line (naïve count; good enough for the.
+		// Update paren depth for this line (naïve count; good enough for the
 		// patterns we target and avoids a full parser dependency).
 		for _, ch := range line {
 			switch ch {
@@ -429,7 +429,7 @@ func scanText(results []Discovery, lines []string, rules []detectionRule, multiL
 	return results
 }
 
-// applyRules tests a single text string against all rules and appends any hits.
+// applyRules tests a single text string against all rules and appends any hits
 // cell is the 1-based notebook cell (0 for other files); lineNum is relative to it.
 func applyRules(results []Discovery, rules []detectionRule, text string, lineNum, cell int, path string) []Discovery {
 	for _, rule := range rules {
@@ -522,7 +522,7 @@ type notebookFormat struct {
 	} `json:"cells"`
 }
 
-// scanNotebook parses a Jupyter notebook and scans each code cell's source.
+// scanNotebook parses a Jupyter notebook and scans each code cell's source
 // as Python using the standard code rules.
 func scanNotebook(path string) []Discovery {
 	data, err := os.ReadFile(path)
@@ -556,7 +556,7 @@ func scanNotebook(path string) []Discovery {
 	return results
 }
 
-// unmarshalSource decodes a notebook cell "source" field which is either.
+// unmarshalSource decodes a notebook cell "source" field which is either
 // a JSON string or a JSON array of strings.
 func unmarshalSource(raw json.RawMessage) []string {
 	if len(raw) == 0 {
@@ -575,8 +575,8 @@ func unmarshalSource(raw json.RawMessage) []string {
 	return nil
 }
 
-// scanMarkdown scans a Markdown file, applying mdFrontmatterRules to the YAML.
-// front-matter block (between leading "---" delimiters) if present, and.
+// scanMarkdown scans a Markdown file, applying mdFrontmatterRules to the YAML
+// front-matter block (between leading "---" delimiters) if present, and
 // falling back to a generic org/model inline search in the body.
 func scanMarkdown(path string) []Discovery {
 	f, err := os.Open(path)

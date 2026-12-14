@@ -14,7 +14,7 @@ import (
 	cdx "github.com/CycloneDX/cyclonedx-go"
 )
 
-// DiscoveredBOM pairs a scanner discovery with the CycloneDX BOM generated.
+// DiscoveredBOM pairs a scanner discovery with the CycloneDX BOM generated
 // from it.
 type DiscoveredBOM struct {
 	Discovery scanner.Discovery
@@ -74,7 +74,7 @@ func (r ModelRef) String() string {
 	return r.ID + "@" + r.Revision
 }
 
-// ParseModelRef parses "org/name" or "org/name@revision". '@' cannot occur in HF repo IDs,.
+// ParseModelRef parses "org/name" or "org/name@revision". '@' cannot occur in HF repo IDs,
 // so the first '@' separates the revision.
 func ParseModelRef(s string) (ModelRef, error) {
 	s = strings.TrimSpace(s)
@@ -130,6 +130,7 @@ type ProgressEvent struct {
 // ProgressEventType identifies the type of progress event.
 type ProgressEventType int
 
+// Progress event types, in the order they occur for one model.
 const (
 	EventScanStart ProgressEventType = iota
 	EventScanComplete
@@ -323,7 +324,7 @@ func (g *generator) buildPerDiscovery(discoveries []scanner.Discovery, opts Gene
 	return results, nil
 }
 
-// fetchErrMessage returns a user-facing message for a Hugging Face fetch error,.
+// fetchErrMessage returns a user-facing message for a Hugging Face fetch error,
 // distinguishing "not found" (404) from other failures.
 func fetchErrMessage(kind string, err error) string {
 	if fetcher.IsNotFound(err) {
@@ -340,7 +341,7 @@ func apiKind(revision string) string {
 	return "API"
 }
 
-// finalizeModelBOM links model-card dataset references to the built data components.
+// finalizeModelBOM links model-card dataset references to the built data components
 // and adds the model -> dataset dependency graph.
 func finalizeModelBOM(bom *cdx.BOM, resolved map[string]string) {
 	builder.LinkDatasetRefs(bom, resolved)

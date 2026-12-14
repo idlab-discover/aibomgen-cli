@@ -41,10 +41,7 @@ signs:
     signature: "${artifact}.sigstore.json"
     args: ["sign-blob", "--bundle=${signature}", "${artifact}", "--yes"]
 
-changelog:
-  sort: asc
-  filters:
-    exclude:
-      - '^docs:'
-      - '^ci:'
-      - 'skip ci'
+# Release notes come from CHANGELOG.md (see release.yml), not from commits.
+# Tags such as v1.2.3-rc.1 are published as pre-releases.
+release:
+  prerelease: auto
