@@ -1,7 +1,7 @@
 
 # AIBoMGen CLI
 
-[![Build + Unit Tests](https://img.shields.io/github/actions/workflow/status/idlab-discover/aibomgen-cli/build.yml?label=Build+%2B+Unit+Tests)](https://github.com/idlab-discover/aibomgen-cli/actions/workflows/build.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/idlab-discover/aibomgen-cli/build.yml?branch=main&label=CI)](https://github.com/idlab-discover/aibomgen-cli/actions/workflows/build.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/idlab-discover/aibomgen-cli/badge)](https://scorecard.dev/viewer/?uri=github.com/idlab-discover/aibomgen-cli)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15303/badge)](https://www.bestpractices.dev/projects/15303)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/15303/baseline)](https://www.bestpractices.dev/projects/15303/baseline-1)
